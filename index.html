@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triad — 1ª Página do Google</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#E8001D;--red2:#FF1A35;--red3:#FF4D5E;
+  --dark:#060709;--dark2:#0C0D10;--dark3:#111318;--dark4:#181B21;
+  --text:#FFFFFF;--muted:#9DA3B4;--muted2:#6B7280;
+  --gold:#F5C842;--green:#00E676;
+  --border:rgba(255,255,255,0.06);--border2:rgba(232,0,29,0.2);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--dark);color:var(--text);
+  font-family:'Inter',sans-serif;
+  min-height:100vh;overflow-x:hidden;
+}
+
+/* GRID DE FUNDO */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(232,0,29,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(232,0,29,0.04) 1px,transparent 1px);
+  background-size:48px 48px;
+  pointer-events:none;z-index:0;
+}
+
+/* BRILHO CENTRAL */
+body::after{
+  content:'';position:fixed;
+  top:-20%;left:50%;transform:translateX(-50%);
+  width:800px;height:500px;
+  background:radial-gradient(ellipse,rgba(232,0,29,0.12) 0%,transparent 70%);
+  pointer-events:none;z-index:0;
+}
+
+/* SCANLINE */
+.scan{
+  position:fixed;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--red2),transparent);
+  animation:scanmove 6s linear infinite;z-index:1;
+}
+@keyframes scanmove{0%{top:-2px;opacity:0}5%{opacity:0.5}95%{opacity:0.2}100%{top:100vh;opacity:0}}
+
+/* PARTÍCULAS */
+.pts{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.pt{position:absolute;border-radius:50%;opacity:0;animation:rise var(--d) var(--dl) infinite linear}
+@keyframes rise{0%{transform:translateY(100vh);opacity:0}10%{opacity:0.5}90%{opacity:0.15}100%{transform:translateY(-5vh);opacity:0}}
+
+/* LINHA DE DADOS LATERAL */
+.dataline{
+  position:fixed;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,transparent,var(--red),transparent);
+  animation:dl 4s ease-in-out infinite;z-index:1;
+}
+.dataline2{right:0;left:auto;animation-delay:2s}
+@keyframes dl{0%,100%{opacity:0.15}50%{opacity:0.5}}
+
+/* CONTAINER */
+.page{
+  position:relative;z-index:2;
+  max-width:520px;margin:0 auto;
+  padding:36px 20px 60px;
+  display:flex;flex-direction:column;align-items:center;
+}
+
+/* LOGO */
+.logo{display:flex;align-items:center;gap:12px;margin-bottom:20px;animation:fadeup .5s ease both}
+.logo-tri{width:44px;height:44px;flex-shrink:0;filter:drop-shadow(0 0 14px rgba(232,0,29,0.8))}
+.logo-name{
+  font-family:'Oswald',sans-serif;
+  font-size:2.4rem;font-weight:700;letter-spacing:.15em;color:#fff;
+  text-shadow:0 0 30px rgba(232,0,29,0.5);
+}
+.logo-tag{font-size:.6rem;font-weight:700;letter-spacing:.15em;color:var(--red3);text-transform:uppercase;margin-top:2px}
+
+/* URGÊNCIA */
+.urgency{
+  width:100%;
+  background:rgba(232,0,29,0.08);
+  border:1px solid rgba(232,0,29,0.25);
+  border-radius:10px;padding:12px 18px;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin-bottom:24px;animation:fadeup .5s .07s ease both;
+}
+.urg-dot{width:8px;height:8px;border-radius:50%;background:var(--red2);box-shadow:0 0 10px var(--red2);flex-shrink:0;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.2;transform:scale(0.8)}}
+.urg-text{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#FF7070}
+.urg-count{
+  font-family:'Oswald',sans-serif;font-size:1rem;letter-spacing:.08em;color:#fff;
+  background:rgba(232,0,29,0.25);border:1px solid rgba(232,0,29,0.4);
+  border-radius:6px;padding:2px 10px;
+}
+
+/* HEADLINE */
+.headline{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(3rem,13vw,4.2rem);
+  line-height:1.0;letter-spacing:.02em;
+  text-align:center;margin-bottom:16px;
+  animation:fadeup .5s .12s ease both;
+}
+.hl1{display:block;color:#fff}
+.hlfire{
+  display:block;
+  background:linear-gradient(90deg,#FF4D5E,#FF1A35,#E8001D);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 20px rgba(232,0,29,0.4));
+}
+.hl3{display:block;color:#fff}
+
+/* SUBHEADLINE */
+.sub{
+  font-size:1.15rem;font-weight:500;line-height:1.65;
+  text-align:center;color:#C8CCDA;max-width:400px;
+  margin-bottom:28px;animation:fadeup .5s .17s ease both;
+}
+.sub strong{color:#fff;font-weight:800}
+.sub .accent{color:var(--red3)}
+
+/* NÚMEROS / PROVA SOCIAL */
+.proof{
+  display:flex;align-items:stretch;justify-content:center;
+  width:100%;gap:0;margin-bottom:28px;
+  background:var(--dark3);border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;animation:fadeup .5s .22s ease both;
+}
+.proof-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:18px 12px;gap:4px;
+  position:relative;
+}
+.proof-item:not(:last-child)::after{
+  content:'';position:absolute;right:0;top:20%;height:60%;
+  width:1px;background:var(--border);
+}
+.proof-num{
+  font-family:'Oswald',sans-serif;font-size:2.1rem;font-weight:700;letter-spacing:.04em;
+  color:var(--red3);text-shadow:0 0 20px rgba(232,0,29,0.4);
+  line-height:1;
+}
+.proof-lbl{font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-align:center;line-height:1.4}
+
+/* SEPARADOR */
+.sep-label{
+  display:flex;align-items:center;gap:14px;width:100%;
+  margin-bottom:22px;animation:fadeup .5s .26s ease both;
+}
+.sep-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent)}
+.sep-text{font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2)}
+
+/* FEATURES */
+.features{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-bottom:28px;animation:fadeup .5s .3s ease both}
+.feat{
+  background:var(--dark3);border:1px solid var(--border);border-radius:14px;
+  padding:16px 14px;display:flex;flex-direction:column;gap:6px;
+  transition:border-color .25s,transform .25s,background .25s;position:relative;overflow:hidden;
+}
+.feat::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(232,0,29,0.08),transparent);
+  opacity:0;transition:opacity .25s;
+}
+.feat:hover{border-color:rgba(232,0,29,0.4);transform:translateY(-3px);background:var(--dark4)}
+.feat:hover::before{opacity:1}
+.feat-ico{
+  font-size:1.3rem;line-height:1;
+  width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+  background:rgba(232,0,29,0.1);border:1px solid rgba(232,0,29,0.18);
+  border-radius:10px;
+}
+.feat-lbl{font-size:.87rem;font-weight:800;color:#fff;line-height:1.2}
+.feat-dsc{font-size:.73rem;color:var(--muted);line-height:1.45}
+
+/* VÍDEO SECTION */
+.video-section{
+  width:100%;margin-bottom:28px;
+  animation:fadeup .5s .34s ease both;
+}
+.video-label{
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;
+}
+.video-label-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--red2);
+  box-shadow:0 0 10px var(--red2);animation:blink 1s infinite;flex-shrink:0;
+}
+.video-label-text{
+  font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red3);
+}
+.video-wrapper{
+  width:100%;position:relative;padding-bottom:56.25%;height:0;
+  border-radius:16px;overflow:hidden;
+  border:1px solid rgba(232,0,29,0.25);
+  box-shadow:0 0 40px rgba(232,0,29,0.12),0 24px 48px rgba(0,0,0,0.6);
+}
+.video-wrapper iframe{
+  position:absolute;top:0;left:0;width:100%;height:100%;border:0;
+}
+.video-corner{
+  position:absolute;width:20px;height:20px;
+  border-color:var(--red2);border-style:solid;
+  pointer-events:none;z-index:2;
+}
+.vc-tl{top:-1px;left:-1px;border-width:2px 0 0 2px;border-radius:2px 0 0 0}
+.vc-tr{top:-1px;right:-1px;border-width:2px 2px 0 0;border-radius:0 2px 0 0}
+.vc-bl{bottom:-1px;left:-1px;border-width:0 0 2px 2px;border-radius:0 0 0 2px}
+.vc-br{bottom:-1px;right:-1px;border-width:0 2px 2px 0;border-radius:0 0 2px 0}
+.video-caption{
+  margin-top:12px;text-align:center;
+  font-size:.8rem;color:var(--muted);font-weight:500;
+}
+.video-caption strong{color:#fff}
+
+/* PREÇO */
+.price-card{
+  width:100%;
+  background:linear-gradient(145deg,#100C02,#18130A);
+  border:1px solid rgba(245,200,66,0.22);border-radius:18px;
+  padding:24px;margin-bottom:22px;
+  position:relative;overflow:hidden;animation:fadeup .5s .38s ease both;
+  box-shadow:0 0 60px rgba(245,200,66,0.05),inset 0 1px 0 rgba(245,200,66,0.15);
+}
+.price-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.price-card::after{
+  content:'';position:absolute;bottom:0;right:0;
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(245,200,66,0.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+.price-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.price-old{font-size:.8rem;color:var(--muted2);text-decoration:line-through;margin-bottom:4px}
+.price-tag{
+  font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;
+  color:var(--gold);margin-bottom:6px;
+}
+.price-val{
+  font-family:'Oswald',sans-serif;
+  font-size:3.8rem;font-weight:700;line-height:1;
+  color:var(--gold);text-shadow:0 0 30px rgba(245,200,66,0.4);
+}
+.price-right{display:flex;flex-direction:column;align-items:center;gap:10px}
+.badge-off{
+  background:var(--red);color:#fff;
+  font-size:.8rem;font-weight:900;text-transform:uppercase;letter-spacing:.1em;
+  padding:10px 20px;border-radius:100px;white-space:nowrap;
+  animation:glowr 2s infinite;
+}
+@keyframes glowr{0%,100%{box-shadow:0 0 20px rgba(232,0,29,0.4)}50%{box-shadow:0 0 44px rgba(232,0,29,0.8)}}
+.badge-once{font-size:.65rem;color:var(--muted);font-weight:600;text-align:center;line-height:1.4;text-transform:uppercase;letter-spacing:.08em}
+.timer-row{
+  display:flex;align-items:center;gap:10px;
+  margin-top:18px;padding-top:16px;
+  border-top:1px solid rgba(245,200,66,0.1);
+}
+.timer-ico{font-size:.95rem}
+.timer-txt{font-size:.75rem;color:var(--muted);flex:1}
+.timer-val{
+  font-family:'Oswald',sans-serif;font-size:1.4rem;letter-spacing:.08em;
+  color:var(--gold);text-shadow:0 0 16px rgba(245,200,66,0.4);
+}
+
+/* CTA */
+.cta-wrap{width:100%;animation:fadeup .5s .44s ease both}
+.cta{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  width:100%;padding:22px 28px;border-radius:16px;
+  border:none;cursor:pointer;text-decoration:none;
+  font-family:'Inter',sans-serif;
+  font-size:1.05rem;font-weight:900;letter-spacing:.02em;color:#fff;
+  background:linear-gradient(135deg,#1FC85E,#12A84A,#0A8C3A);
+  position:relative;overflow:hidden;
+  animation:ctapulse 2.5s 1s infinite;
+  transition:transform .2s,box-shadow .2s;
+}
+.cta::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.08),transparent);
+  border-radius:16px;
+}
+.cta::after{
+  content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent);
+  animation:shine 3s 1.5s infinite;
+}
+@keyframes shine{0%{left:-100%}45%,100%{left:160%}}
+@keyframes ctapulse{
+  0%,100%{box-shadow:0 0 40px rgba(18,168,74,0.3),0 8px 30px rgba(0,0,0,0.5)}
+  50%{box-shadow:0 0 70px rgba(0,230,118,0.6),0 8px 30px rgba(0,0,0,0.5)}
+}
+.cta:hover{transform:translateY(-4px) scale(1.015)}
+.cta:active{transform:scale(.97)}
+.cta-ico{flex-shrink:0;width:32px;height:32px}
+.cta-texts{display:flex;flex-direction:column;gap:4px}
+.cta-main{font-size:1.05rem;font-weight:900;line-height:1.1;text-align:left;text-transform:uppercase;letter-spacing:.02em}
+.cta-sub{font-size:.72rem;font-weight:600;opacity:.85;text-align:left;text-transform:uppercase;letter-spacing:.06em}
+
+/* URGÊNCIA EMBAIXO DO CTA */
+.cta-urgency{
+  text-align:center;margin-top:10px;
+  font-size:.72rem;font-weight:700;color:#FF9090;text-transform:uppercase;letter-spacing:.1em;
+}
+
+/* TRUST */
+.trust{
+  display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:16px;margin-top:18px;
+  animation:fadeup .5s .52s ease both;
+}
+.trust-item{display:flex;align-items:center;gap:6px;font-size:.73rem;color:var(--muted);font-weight:600}
+.trust-ok{
+  width:18px;height:18px;border-radius:50%;
+  background:rgba(0,230,118,0.15);border:1px solid rgba(0,230,118,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.6rem;color:var(--green);flex-shrink:0;
+}
+
+/* RODAPÉ */
+.footer{
+  margin-top:40px;padding-top:24px;
+  border-top:1px solid var(--border);
+  width:100%;text-align:center;
+  font-size:.65rem;color:var(--muted2);line-height:1.8;
+}
+
+/* DETALHE TÉCNICO (HUD) */
+.hud{
+  position:fixed;bottom:14px;right:14px;z-index:10;
+  font-size:.55rem;font-family:'Oswald',monospace;letter-spacing:.08em;
+  color:rgba(232,0,29,0.35);line-height:1.8;
+  pointer-events:none;text-align:right;
+}
+
+@keyframes fadeup{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* GLITCH NO TÍTULO */
+@keyframes glitch{
+  0%,100%{text-shadow:0 0 30px rgba(232,0,29,0.4)}
+  95%{text-shadow:0 0 30px rgba(232,0,29,0.4)}
+  96%{text-shadow:3px 0 0 rgba(0,200,255,0.6),-3px 0 0 rgba(232,0,29,0.6)}
+  97%{text-shadow:-2px 0 0 rgba(0,200,255,0.6),2px 0 0 rgba(232,0,29,0.6)}
+  98%{text-shadow:0 0 30px rgba(232,0,29,0.4)}
+}
+.hlfire{animation:glitch 8s infinite}
+</style>
+</head>
+<body>
+
+<div class="scan"></div>
+<div class="dataline"></div>
+<div class="dataline dataline2"></div>
+<div class="pts" id="pts"></div>
+
+<div class="hud" id="hud">
+  SYS::ONLINE<br>
+  NODE::BR-01<br>
+  STATUS::ACTIVE
+</div>
+
+<div class="page">
+
+  <!-- Logo -->
+  <div class="logo">
+    <svg class="logo-tri" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="tg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FF3333"/>
+          <stop offset="100%" stop-color="#880000"/>
+        </linearGradient>
+      </defs>
+      <polygon points="22,3 41,38 3,38" fill="url(#tg)"/>
+      <polygon points="22,13 31,32 13,32" fill="rgba(0,0,0,0.35)"/>
+      <line x1="22" y1="3" x2="22" y2="38" stroke="rgba(255,160,160,0.25)" stroke-width="1"/>
+      <line x1="3" y1="38" x2="41" y2="38" stroke="rgba(255,160,160,0.15)" stroke-width="1"/>
+    </svg>
+    <div>
+      <div class="logo-name">TRIAD</div>
+      <div class="logo-tag">Soluções em SEO Local</div>
+    </div>
+  </div>
+
+  <!-- Urgência topo -->
+  <div class="urgency">
+    <span class="urg-dot"></span>
+    <span class="urg-text">Oferta ativa agora</span>
+    <span class="urg-count" id="vagas">7 vagas restantes</span>
+  </div>
+
+  <!-- Headline Principal -->
+  <h1 class="headline">
+    <span class="hl1">SEU NEGÓCIO NA</span>
+    <span class="hlfire">1ª PÁGINA</span>
+    <span class="hl3">DO GOOGLE</span>
+  </h1>
+
+  <p class="sub">
+    Rankeamos seu perfil no Google Maps
+    <strong>sem pagar um centavo em anúncios.</strong><br>
+    <span class="accent">Mais clientes. Todo dia. No automático.</span>
+  </p>
+
+  <!-- Prova Social -->
+  <div class="proof">
+    <div class="proof-item">
+      <span class="proof-num">+300</span>
+      <span class="proof-lbl">Perfis<br>otimizados</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-num">4.9★</span>
+      <span class="proof-lbl">Avaliação<br>média</span>
+    </div>
+    <div class="proof-item">
+      <span class="proof-num">72h</span>
+      <span class="proof-lbl">Resultado<br>visível</span>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="sep-label">
+    <div class="sep-line"></div>
+    <span class="sep-text">O que você recebe</span>
+    <div class="sep-line"></div>
+  </div>
+
+  <div class="features">
+    <div class="feat">
+      <div class="feat-ico">🗺️</div>
+      <span class="feat-lbl">Google Maps</span>
+      <span class="feat-dsc">Aparece nas buscas locais quando alguém procura o que você vende</span>
+    </div>
+    <div class="feat">
+      <div class="feat-ico">🚫</div>
+      <span class="feat-lbl">Zero Anúncio</span>
+      <span class="feat-dsc">100% tráfego orgânico — você não paga por clique jamais</span>
+    </div>
+    <div class="feat">
+      <div class="feat-ico">⚡</div>
+      <span class="feat-lbl">Setup Rápido</span>
+      <span class="feat-dsc">Ativamos e otimizamos seu perfil em menos de 24 horas</span>
+    </div>
+    <div class="feat">
+      <div class="feat-ico">📈</div>
+      <span class="feat-lbl">Resultado Real</span>
+      <span class="feat-dsc">Mais ligações, mais visitas, mais vendas — garantido</span>
+    </div>
+  </div>
+
+  <!-- VÍDEO DO YOUTUBE -->
+  <div class="video-section">
+    <div class="video-label">
+      <div class="video-label-dot"></div>
+      <span class="video-label-text">Assista: veja como funciona na prática</span>
+    </div>
+    <div class="video-wrapper">
+      <!-- SUBSTITUA O "SEU_VIDEO_ID" PELO ID DO SEU VÍDEO NO YOUTUBE -->
+      <!-- Exemplo: se o link for https://youtube.com/watch?v=dQw4w9WgXcQ, use dQw4w9WgXcQ -->
+      <iframe
+        src="https://www.youtube.com/embed/87W7Mdqh-Ro?rel=0&modestbranding=1&color=red"
+        title="Como aparecer na 1ª página do Google"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+      <div class="video-corner vc-tl"></div>
+      <div class="video-corner vc-tr"></div>
+      <div class="video-corner vc-bl"></div>
+      <div class="video-corner vc-br"></div>
+    </div>
+    <p class="video-caption">
+      <strong>+300 negócios locais</strong> já aparecem na 1ª página usando nossa metodologia
+    </p>
+  </div>
+
+  <!-- Preço -->
+  <div class="price-card">
+    <div class="price-inner">
+      <div>
+        <div class="price-old">De R$ 500,00</div>
+        <div class="price-tag">⚡ Hoje por apenas</div>
+        <div class="price-val">R$250</div>
+      </div>
+      <div class="price-right">
+        <span class="badge-off">50% OFF</span>
+        <span class="badge-once">Pagamento<br>único</span>
+      </div>
+    </div>
+    <div class="timer-row">
+      <span class="timer-ico">⏱</span>
+      <span class="timer-txt">Oferta expira em</span>
+      <span class="timer-val" id="timer">--:--:--</span>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-wrap">
+    <a class="cta"
+       href="https://wa.me/5548988477620?text=Ol%C3%A1%2C+quero+aparecer+na+1%C2%AA+p%C3%A1gina+do+Google+por+R%24250%21"
+       target="_blank" rel="noopener">
+      <svg class="cta-ico" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      <div class="cta-texts">
+        <span class="cta-main">QUERO APARECER NO GOOGLE AGORA</span>
+        <span class="cta-sub">Fale direto no WhatsApp — Resposta imediata →</span>
+      </div>
+    </a>
+    <p class="cta-urgency">🔥 Apenas <span id="vagas2">7</span> vagas com 50% OFF restantes</p>
+  </div>
+
+  <!-- Trust -->
+  <div class="trust">
+    <div class="trust-item"><div class="trust-ok">✓</div> Sem contrato</div>
+    <div class="trust-item"><div class="trust-ok">✓</div> Resultado garantido</div>
+    <div class="trust-item"><div class="trust-ok">✓</div> Suporte incluso</div>
+    <div class="trust-item"><div class="trust-ok">✓</div> Setup em 24h</div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    © 2025 Triad SEO Local · Todos os direitos reservados<br>
+    Este site não é afiliado ao Google LLC.<br>
+    Resultados podem variar conforme o segmento e região.
+  </div>
+
+</div>
+
+<script>
+// Partículas
+const pts=document.getElementById('pts');
+for(let i=0;i<28;i++){
+  const p=document.createElement('div');p.className='pt';
+  const sz=Math.random()*2.2+0.8;
+  const isRed=Math.random()>.55;
+  p.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;background:${isRed?'#E8001D':'#F5C842'};--d:${6+Math.random()*10}s;--dl:${Math.random()*8}s`;
+  pts.appendChild(p);
+}
+
+// Timer
+function getExp(){
+  let e=sessionStorage.getItem('triad_exp');
+  if(!e){e=Date.now()+18*3600000;sessionStorage.setItem('triad_exp',e)}
+  return parseInt(e);
+}
+function tick(){
+  const d=Math.max(0,getExp()-Date.now());
+  const h=Math.floor(d/3600000),m=Math.floor((d%3600000)/60000),s=Math.floor((d%60000)/1000);
+  const fmt=n=>String(n).padStart(2,'0');
+  document.getElementById('timer').textContent=fmt(h)+':'+fmt(m)+':'+fmt(s);
+}
+tick();setInterval(tick,1000);
+
+// Vagas
+const vs=[7,6,5,4,3];
+let vi=parseInt(sessionStorage.getItem('triad_vi')||'0');
+function setVagas(n){
+  document.getElementById('vagas').textContent=n+' vagas restantes';
+  document.getElementById('vagas2').textContent=n;
+}
+setVagas(vs[vi]);
+if(vi<vs.length-1){
+  setTimeout(()=>{vi++;sessionStorage.setItem('triad_vi',vi);setVagas(vs[vi])},Math.random()*90000+60000);
+}
+
+// HUD dinâmico
+const hud=document.getElementById('hud');
+setInterval(()=>{
+  const n=Math.floor(Math.random()*900+100);
+  hud.innerHTML=`SYS::ONLINE<br>NODE::BR-0${Math.floor(Math.random()*9+1)}<br>PING::${n}ms`;
+},3000);
+</script>
+</body>
+</html>
